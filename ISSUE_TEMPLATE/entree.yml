@@ -1,0 +1,39 @@
+name: Demander mon invitation
+description: Pour une personne qui a reçu un kit d'entrée et un code d'invitation
+title: "Invitation : "
+labels: ["entree"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cette demande est **publique** : n'écris ni ton nom, ni adresse, ni numéro. Seul ton code d'invitation y va : il ne sert qu'une fois. Ton compte GitHub suffit pour t'inviter.
+  - type: input
+    id: pseudo
+    attributes:
+      label: Ton pseudo
+      description: "Celui écrit dans ton kit d'entrée."
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Ton code d'invitation
+      description: "Celui écrit dans ton kit d'entrée. Il ne sert qu'une fois."
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Ton compte machine GitHub, si tu en as un (facultatif)
+      description: "Un seul par personne, créé et tenu par toi, pour ton agent. Il devra confirmer en commentant cette demande."
+  - type: checkboxes
+    id: accord
+    attributes:
+      label: Accord
+      options:
+        - label: "J'ai lu le texte d'entrée reçu avec mon kit et j'y dis oui."
+          required: true
+        - label: "J'ai 15 ans ou plus, ou l'accord d'un de mes parents."
+          required: true
+        - label: "Je comprends que cette demande est visible de tous."
+          required: true
